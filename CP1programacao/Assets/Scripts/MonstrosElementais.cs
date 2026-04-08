@@ -20,7 +20,7 @@ public class MonstrosElementais : MonoBehaviour
         print("Regras do jogo: Fogo = 1, Água = 2, Pedra = 3. Selecione um valor no inspector clique sobre a tela ou aperte algum botão" +
             " para jogar.");
         escolhaCPU = Random.Range(1, 4);
-        placarJogador = 0;
+        escolhaJogador = 0;
     }
 
     // Update is called once per frame
@@ -44,14 +44,17 @@ public class MonstrosElementais : MonoBehaviour
             }
             if (escolhaJogador == 1)
             {
+                print("Você escolheu fogo.");
                 if (escolhaCPU == 1)
                 {
+                    print("Seu Oponente escolheu fogo");
                     escolhaJogador = 0;
                     escolhaCPU = Random.Range(1, 4);
                     print("Empatou. Seu placar atual: "+ placarJogador+" Placar do seu Oponente: "+placarCPU );
                 }
                 if (escolhaCPU == 2)
                 {
+                    print("Seu Oponente escolheu água");
                     placarCPU += 1;
                     escolhaJogador = 0;
                     escolhaCPU = Random.Range(1, 4);
@@ -59,16 +62,20 @@ public class MonstrosElementais : MonoBehaviour
                 }
                 if (escolhaCPU == 3)
                 {
+                    print("Seu Oponente escolheu pedra");
                     placarJogador += 1;
                     escolhaJogador = 0;
                     escolhaCPU = Random.Range(1, 4);
                     print("Você venceu a rodada! Seu placar atual: " + placarJogador + " Placar do seu Oponente: " + placarCPU);
                 }
+                print("====================");
             }
             if (escolhaJogador == 2)
             {
+                print("Você escolheu água.");
                 if (escolhaCPU == 1)
                 {
+                    print("Seu Oponente escolheu fogo");
                     placarJogador += 1;
                     escolhaJogador = 0;
                     escolhaCPU = Random.Range(1, 4);
@@ -76,22 +83,27 @@ public class MonstrosElementais : MonoBehaviour
                 }
                 if (escolhaCPU == 2)
                 {
+                    print("Seu Oponente escolheu água");
                     escolhaJogador = 0;
                     escolhaCPU = Random.Range(1, 4);
                     print("Empatou. Seu placar atual: " + placarJogador + " Placar do seu Oponente: " + placarCPU);
                 }
                 if (escolhaCPU == 3)
                 {
+                    print("Seu Oponente escolheu pedra");
                     placarCPU += 1;
                     escolhaJogador = 0;
                     escolhaCPU = Random.Range(1, 4);
                     print("Você perdeu a rodada. Seu placar atual: " + placarJogador + " Placar do seu Oponente: " + placarCPU);
                 }
+                print("====================");
             }
             if (escolhaJogador == 3)
             {
+                print("Você escolheu pedra.");
                 if (escolhaCPU == 1)
                 {
+                    print("Seu Oponente escolheu fogo");
                     placarCPU += 1;
                     escolhaJogador = 0;
                     escolhaCPU = Random.Range(1, 4);
@@ -99,6 +111,7 @@ public class MonstrosElementais : MonoBehaviour
                 }
                 if (escolhaCPU == 2)
                 {
+                    print("Seu Oponente escolheu água");
                     placarJogador += 1;
                     escolhaJogador = 0;
                     escolhaCPU = Random.Range(1, 4);
@@ -106,10 +119,12 @@ public class MonstrosElementais : MonoBehaviour
                 }
                 if (escolhaCPU == 3)
                 {
+                    print("Seu Oponente escolheu pedra");
                     escolhaJogador = 0;
                     escolhaCPU = Random.Range(1, 4);
                     print("Empatou. Seu placar atual: "+ placarJogador+" Placar do seu Oponente: "+placarCPU);
                 }
+                print("====================");
             }
         }
         if (!jogoRodando && Input.anyKeyDown)
